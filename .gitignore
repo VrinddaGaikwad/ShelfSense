@@ -1,0 +1,14 @@
+# Python cache and virtual environments
+__pycache__/
+*.pyc
+.venv/
+venv/
+
+# Files created by train_model.py (anyone can regenerate them)
+model.joblib
+confusion_matrix.png
+
+# Editor and OS files
+.vscode/
+.idea/
+.DS_Store
