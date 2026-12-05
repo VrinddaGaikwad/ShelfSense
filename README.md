@@ -178,46 +178,7 @@ Comparisons on the same test rows:
 11. One train/test split with 200 test rows gives only a rough estimate.
 12. Not a food safety tool. Always follow expiry and storage rules.
 
-## Interview questions and answers
 
-**1. What problem does ShelfSense solve?**
-It classifies how likely perishable stock is to remain unsold before expiry, as LOW, MEDIUM or HIGH.
-
-**2. Why is this classification and not regression?**
-The output is one of three categories. Predicting the number of unsold units would be regression.
-
-**3. Why a Decision Tree?**
-It is easy to explain, handles non-linear rules and needs no feature scaling. Its weakness is that it overfits easily and can change a lot with small data changes.
-
-**4. Is your data real?**
-No. It is synthetic. The project shows the ML workflow and does not prove real-world accuracy.
-
-**5. What is data leakage, and how did you prevent it?**
-It is using information that is unavailable at prediction time. I excluded simulated demand, fitted the encoder on training data only and tuned using training folds only.
-
-**6. Why one-hot encoding instead of label encoding?**
-Label encoding would give categories an artificial order, which could lead to meaningless splits.
-
-**7. What does `handle_unknown="ignore"` do?**
-An unseen category becomes all zeros instead of raising an error. The prediction for it is not necessarily reliable.
-
-**8. Why use a stratified split?**
-MEDIUM is a small class. Stratifying keeps its share similar in the training and test sets.
-
-**9. What is overfitting, and how did you control it?**
-The model learns noise and does worse on new data. I limited `max_depth` and `min_samples_leaf`, chosen by cross-validation.
-
-**10. What is Gini impurity?**
-A measure of how mixed the classes are in a node. It is 0 when all samples belong to one class.
-
-**11. Why not rely on accuracy alone?**
-It can hide poor results on a small class. Here accuracy is 0.87, but MEDIUM F1 is only 0.56.
-
-**12. Explain precision and recall for HIGH risk.**
-Precision: how many HIGH alerts were correct. Recall: how many truly HIGH items were caught. Low recall means missed waste. Low precision means unnecessary discounts.
-
-**13. Your formula beats your model. Why use ML?**
-On this data I would not. The labels were generated from a similar formula. ML might help with real data where demand depends on many interacting factors, but that has to be tested.
 
 **14. Why does category not matter in your model?**
 The tree found no useful split on it. Its simulated effect is small compared with sell-through and noise. I would check this again with real data.
