@@ -178,6 +178,7 @@ Comparisons on the same test rows:
 11. One train/test split with 200 test rows gives only a rough estimate.
 12. Not a food safety tool. Always follow expiry and storage rules.
 
+
 ## Interview questions and answers
 
 **1. What problem does ShelfSense solve?**
@@ -218,6 +219,7 @@ Precision: how many HIGH alerts were correct. Recall: how many truly HIGH items 
 
 **13. Your formula beats your model. Why use ML?**
 On this data I would not. The labels were generated from a similar formula. ML might help with real data where demand depends on many interacting factors, but that has to be tested.
+
 
 **14. Why does category not matter in your model?**
 The tree found no useful split on it. Its simulated effect is small compared with sell-through and noise. I would check this again with real data.
